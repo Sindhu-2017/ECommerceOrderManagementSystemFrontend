@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f5f6fc;
+    color: #14183f;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.auth-aside {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #1b2070;
+    color: #ffffff;
+}
+
+.auth-aside::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.10;
+    background-image:
+        linear-gradient(45deg, transparent 45%, #ffffff 46%, #ffffff 48%, transparent 49%),
+        linear-gradient(-45deg, transparent 45%, #ffffff 46%, #ffffff 48%, transparent 49%);
+    background-size: 45px 45px;
+}
+
+
+.auth-aside::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 260px;
+    height: 260px;
+    right: -110px;
+    bottom: -110px;
+    background-color: #ffb300;
+    border-radius: 2.5rem;
+    transform: rotate(45deg);
+}
+
+.auth-aside .brand-mark {
+    background-color: #ffb300;
+}
+
+.auth-aside .brand-mark::after {
+    background-color: #1b2070;
+}
+
+
+.auth-aside h1 {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.auth-aside p {
+    color: #e0e3ff;
+    line-height: 1.8;
+}
+
+.auth-aside ul li {
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+main > section:last-child {
+    background-color: #f5f6fc;
+}
+
+.font-display {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #14183f;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #14183f;
+}
+
+.form-control {
+    min-height: 46px;
+    border: 1px solid #dfe1ee;
+    border-radius: 0.65rem;
+    padding: 0.65rem 0.85rem;
+}
+
+.form-control:focus {
+    border-color: #4f57c9;
+    box-shadow: 0 0 0 0.25rem rgba(79, 87, 201, 0.15);
+}
+
+.btn-primary {
+    background-color: #2a2f8f;
+    border-color: #2a2f8f;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+}
+
+.btn-primary:hover {
+    background-color: #121645;
+    border-color: #121645;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+main > section:last-child a {
+    color: #2a2f8f;
+    font-weight: 600;
+}
+
+main > section:last-child a:hover {
+    color: #121645;
+}
+
+/* Error message */
+
+#form-error {
+    font-size: 0.9rem;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 991.98px) {
+
+    .auth-aside {
+        min-height: 430px;
+    }
+
+    .auth-aside::after {
+        width: 180px;
+        height: 180px;
+        right: -90px;
+        bottom: -90px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .auth-aside {
+        min-height: 380px;
+        padding: 2rem !important;
+    }
+
+    .auth-aside h1 {
+        font-size: 2.5rem;
+    }
+
+    main > section:last-child {
+        padding: 2rem !important;
+    }
+}

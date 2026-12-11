@@ -1,0 +1,169 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background-color: #f5f6fc;
+    color: #14183f;
+    margin: 0;
+}
+
+h1, .h1 {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+h2, h3, h4, h5, h6,
+.h2, .h3, .h4, .h5, .h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.font-display {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+:focus-visible {
+    outline: 3px solid #4f57c9;
+    outline-offset: 2px;
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: 0.75rem;
+}
+
+.btn:not(.btn-sm):not(.btn-lg) {
+    padding: 0.55rem 1.1rem;
+}
+
+.btn-primary {
+    background-color: #2a2f8f;
+    border-color: #2a2f8f;
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    background-color: #121645;
+    border-color: #121645;
+}
+
+.btn-outline-primary {
+    color: #2a2f8f;
+    border-color: #cdd1f5;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:active {
+    background-color: #2a2f8f;
+    border-color: #2a2f8f;
+    color: #ffffff;
+}
+
+.btn-outline-secondary {
+    color: #14183f;
+    border-color: #e2e5f4;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f3f4fd;
+    border-color: #cdd1f5;
+    color: #14183f;
+}
+
+.btn-outline-danger {
+    color: #e0304f;
+    border-color: #f4b8c2;
+}
+
+.btn-outline-danger:hover {
+    background-color: #e0304f;
+    border-color: #e0304f;
+    color: #ffffff;
+}
+
+.btn-warning {
+    background-color: #ffb300;
+    border-color: #ffb300;
+    color: #14183f;
+}
+
+.btn-warning:hover {
+    background-color: #ffc233;
+    border-color: #ffc233;
+    color: #14183f;
+}
+
+.btn-success {
+    background-color: #12805c;
+    border-color: #12805c;
+}
+
+.btn-success:hover {
+    background-color: #0e5f44;
+    border-color: #0e5f44;
+}
+
+
+.navbar-nav .nav-link {
+    font-weight: 600;
+}
+
+.navbar:not([data-bs-theme="dark"]) .nav-link {
+    color: #14183f;
+}
+
+.navbar:not([data-bs-theme="dark"]) .nav-link:hover {
+    color: #2a2f8f;
+}
+
+.brand-mark {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: #2a2f8f;
+    overflow: hidden;
+}
+
+.brand-mark::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background-color: #ffb300;
+    border-radius: 3px;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.brand-name {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.7rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

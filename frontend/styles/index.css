@@ -1,0 +1,266 @@
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* navigation */
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    text-decoration: none;
+}
+
+.nav-link {
+    color: #14183f;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: #2a2f8f;
+}
+
+/* main banner */
+.home-banner {
+    background: linear-gradient(120deg, #171c63, #303b91);
+    color: white;
+    padding: 85px 0;
+}
+
+.banner-label,
+.section-label {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffb300;
+}
+
+.banner-title {
+    color: #ffffff;
+    font-size: 55px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-top: 20px;
+}
+
+.banner-title span {
+    display: block;
+    color: #ffb300;
+}
+
+.banner-text {
+    color: #e1e4ff;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.banner-details {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.banner-details h4 {
+    color: #ffb300;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.banner-details p {
+    color: #e1e4ff;
+    font-size: 13px;
+}
+
+/* shopping journey card */
+.banner-card {
+    background-color: white;
+    color: #14183f;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.banner-card-label {
+    color: #777da2;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.shopping-step {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.shopping-step:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    background-color: #e8eafb;
+    color: #2a2f8f;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.shopping-step h5 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.shopping-step p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* categories */
+.category-section {
+    background-color: #f8f9fc;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #14183f;
+    margin-top: 12px;
+}
+
+.category-card {
+    background-color: white;
+    border: 1px solid #e2e5f4;
+    padding: 30px;
+    border-radius: 15px;
+    height: 100%;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(42, 47, 143, 0.12);
+}
+
+.category-number {
+    color: #ffb300;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.category-card h4 {
+    color: #14183f;
+    font-weight: bold;
+}
+
+.category-card p {
+    color: #777;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.category-card a {
+    color: #2a2f8f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* about section */
+
+.about-section {
+    background-color: white;
+}
+
+.about-feature {
+    background-color: #f8f9fc;
+    border-left: 4px solid #ffb300;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.about-feature h5 {
+    font-weight: bold;
+    color: #14183f;
+}
+
+.about-feature p {
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* join section */
+
+.join-section {
+    background-color: #e8eafb;
+}
+
+.join-section h2 {
+    font-size: 34px;
+    color: #14183f;
+    font-weight: bold;
+}
+
+.join-section p {
+    color: #555;
+}
+
+/* footer */
+
+.home-footer {
+    background-color: #171c63;
+    color: #dfe2ff;
+    padding: 50px 0 20px;
+}
+
+.home-footer h5 {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.home-footer a {
+    display: block;
+    color: #dfe2ff;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.home-footer a:hover {
+    color: #ffb300;
+}
+
+.home-footer hr {
+    border-color: #777da2;
+    margin-top: 35px;
+}
+
+/* mobile */
+@media (max-width: 767px) {
+    .home-banner {
+        padding: 55px 0;
+    }
+    .banner-title {
+        font-size: 38px;
+    }
+    .banner-details {
+        gap: 20px;
+    }
+    .section-title {
+        font-size: 28px;
+    }
+    .join-section h2 {
+        font-size: 27px;
+    }
+}
