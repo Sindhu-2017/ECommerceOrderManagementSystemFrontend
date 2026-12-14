@@ -39,7 +39,7 @@ class ReportRepository(ReportRepositoryInterface):
             )
             .join(OrderItem, OrderItem.product_id == Product.product_id)
             .join(Order, Order.order_id == OrderItem.order_id)
-            .where(Order.order_status == "paid")
+            .where(Order.order_status.in_(("paid","shipped","delivered")))
             .group_by(Product.product_id, Product.product_name)
             .order_by(func.sum(OrderItem.quantity).desc())
         )

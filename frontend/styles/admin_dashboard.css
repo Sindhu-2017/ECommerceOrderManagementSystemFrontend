@@ -1,6 +1,7 @@
 .admin-layout {
     display: flex;
     min-height: 100vh;
+    font-size: 16px;
     background: #f5f6fc;
 }
 
@@ -24,7 +25,7 @@
 }
 .sidebar-heading {
     color: #9298c3;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     margin: 0 0 15px 10px;
@@ -41,6 +42,7 @@
     margin-bottom: 7px;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
+    font-size: 15px;
     transition: 0.2s;
 }
 .sidebar-link span {
@@ -80,12 +82,12 @@
     display: block;
 }
 .admin-profile strong {
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .admin-profile small {
     color: #aeb2d2;
-    font-size: 12px;
+    font-size: 13px;
 }
 .logout-btn {
     width: 100%;
@@ -110,10 +112,11 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+    font-size: 34px;
 }
 .header-label {
     color: #777da5;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 7px;
@@ -126,7 +129,7 @@
 }
 .header-date {
     color: #777da5;
-    font-size: 13px;
+    font-size: 14px;
 }
 .welcome-section {
     background: #1b2070;
@@ -136,12 +139,13 @@
     margin-bottom: 22px;
 }
 .welcome-section h2 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
 }
 .welcome-section p {
     color: #d7d9ed;
     margin: 0;
+    font-size: 15px;
 }
 .summary-grid {
     display: grid;
@@ -160,18 +164,18 @@
 }
 .summary-card p {
     color: #777da5;
-    font-size: 13px;
+    font-size: 15px;
     margin-bottom: 12px;
 }
 .summary-card h2 {
     color: #1b2070;
-    font-size: 27px;
+    font-size: 29px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 .summary-card span {
     color: #9297b0;
-    font-size: 12px;
+    font-size: 14px;
 }
 .content-card {
     padding: 24px;
@@ -185,13 +189,13 @@
 }
 .content-heading h3 {
     color: #14183f;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
     margin-bottom: 5px;
 }
 .content-heading p {
     color: #858aa8;
-    font-size: 13px;
+    font-size: 15px;
     margin: 0;
 }
 
@@ -212,13 +216,13 @@
 /* table */
 .table {
     color: #25294e;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .table thead th {
     color: #777da5;
     background: #f7f8fc;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
     padding: 14px;
@@ -226,6 +230,7 @@
 
 .table tbody td {
     padding: 15px 14px;
+    font-size: 14px;
 }
 
 .table tbody tr:last-child td {
@@ -238,23 +243,10 @@
     border-radius: 20px;
     background: #e8eafb;
     color: #2a2f8f;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     text-transform: capitalize;
 }
-
-/* .status-label.active,
-.status-label.paid,
-.status-label.delivered {
-    background: #d9f2e7;
-    color: #0e684b;
-}
-
-.status-label.inactive,
-.status-label.cancelled {
-    background: #fde4e9;
-    color: #a31d36;
-} */
 
 .modal-content {
     border: 0;
@@ -270,6 +262,11 @@
 .modal-title {
     color: #14183f;
     font-weight: 700;
+}
+.admin-layout .form-control,
+.admin-layout .form-select,
+.admin-layout .btn {
+    font-size: 15px;
 }
 @media (max-width: 1100px) {
     .summary-grid {
@@ -296,7 +293,7 @@
         display: inline-block;
         margin: 3px;
         padding: 9px 11px;
-        font-size: 12px;
+        font-size: 14px;
     }
     .admin-main {
         padding: 22px 15px;
@@ -312,7 +309,7 @@
         padding: 15px;
     }
     .summary-card h2 {
-        font-size: 21px;
+        font-size: 24px;
     }
     .content-card {
         padding: 15px;

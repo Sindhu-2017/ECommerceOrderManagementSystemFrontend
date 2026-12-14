@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | ShopFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../styles/styles.css" rel="stylesheet">
+    <link href="../styles/customer_dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <div class="customer-layout">
+        <!-- sidebar -->
+        <aside class="customer-sidebar">
+            <div class="customer-brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">ShopFlow</span>
+            </div>
+
+            <p class="sidebar-heading">MENU</p>
+            <button class="sidebar-link active" data-section="overview">
+                <i class="bi bi-grid"></i>
+                Overview
+            </button>
+
+            <button class="sidebar-link" data-section="products">
+                <i class="bi bi-bag"></i>
+                Shop Products
+            </button>
+
+            <button class="sidebar-link" data-section="cart">
+                <i class="bi bi-cart3"></i>
+                My Cart
+                <span class="menu-count" id="cart-count">0</span>
+            </button>
+
+            <button class="sidebar-link" data-section="orders">
+                <i class="bi bi-box-seam"></i>
+                My Orders
+            </button>
+
+            <button class="sidebar-link" data-section="wishlist">
+                <i class="bi bi-heart"></i>
+                Wishlist
+            </button>
+
+            <button class="sidebar-link" data-section="addresses">
+                <i class="bi bi-geo-alt"></i>
+                My Addresses
+            </button>
+
+            <button class="sidebar-link" data-section="profile">
+                <i class="bi bi-person"></i>
+                My Profile
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="customer-profile">
+                    <div class="profile-avatar" id="customer-avatar">C</div>
+                    <div>
+                        <strong id="customer-name">Customer</strong>
+                        <small>Customer</small>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logout-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- main content -->
+        <main class="customer-main">
+            <header class="customer-header">
+                <div>
+                    <p class="header-label">SHOPFLOW / CUSTOMER</p>
+                    <h1 id="page-title">Overview</h1>
+                </div>
+                <div id="current-date" class="header-date"></div>
+            </header>
+
+            <div id="page-notice" class="alert d-none" role="alert"></div>
+
+            <section id="overview-section" class="customer-section">
+                <div class="welcome-section">
+                    <div>
+                        <h2>Welcome back, <span id="welcome-name">Customer</span>!</h2>
+                        <p>Discover products and manage your orders in one place.</p>
+                    </div>
+
+                    <button class="btn btn-warning" data-section="products">
+                        Start Shopping
+                    </button>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <p>My Orders</p>
+                        <h2 id="order-count">0</h2>
+                        <span>Total orders placed</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Cart Items</p>
+                        <h2 id="overview-cart-count">0</h2>
+                        <span>Products in your cart</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Wishlist</p>
+                        <h2 id="wishlist-count">0</h2>
+                        <span>Saved products</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Addresses</p>
+                        <h2 id="address-count">0</h2>
+                        <span>Saved delivery addresses</span>
+                    </div>
+                </div>
+
+
+                <div class="content-card mt-4">
+                    <div class="content-heading">
+                        <div>
+                            <h3>Featured Products</h3>
+                            <p>Explore products available in our store.</p>
+                        </div>
+                        <button class="btn btn-outline-primary" data-section="products">
+                            View All
+                        </button>
+                    </div>
+
+                    <div id="featured-products" class="product-grid">
+                        <p class="text-muted">Loading products...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- products section -->
+            <section id="products-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>Shop Products</h3>
+                            <p>Find the products you are looking for.</p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <input type="text" id="product-search" class="form-control"  placeholder="Search products...">
+                        <select id="category-filter" class="form-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <button class="btn btn-primary" id="product-search-btn">
+                            Search
+                        </button>
+                    </div>
+
+                    <div id="products-list" class="product-grid">
+                        <p class="text-muted">Loading products...</p>
+                    </div>
+
+                    <div id="products-pagination" class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+                    </div>
+                </div>
+            </section>
+
+            <!-- cart section -->
+            <section id="cart-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>My Cart</h3>
+                            <p>Review your selected products before placing an order.</p>
+                        </div>
+                    </div>
+
+                    <div id="cart-list">
+                        <p class="text-muted">Your cart is empty.</p>
+                    </div>
+
+                    <div class="cart-checkout">
+                        <div class="mb-3">
+                            <label for="checkout-address" class="form-label">
+                                Delivery Address
+                            </label>
+
+                            <select id="checkout-address" class="form-select">
+                                <option value="">Select delivery address</option>
+                            </select>
+                        </div>
+
+                        <div class="cart-total-row">
+                            <strong>Total Amount</strong>
+                            <strong id="cart-total">₹0.00</strong>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mt-3" id="place-order-btn">
+                            Place Order
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- orders section -->
+            <section id="orders-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>My Orders</h3>
+                            <p>View your order details and payment status.</p>
+                        </div>
+                    </div>
+
+                    <div id="orders-list">
+                        <p class="text-muted">Loading orders...</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- wishlist section -->
+            <section id="wishlist-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>My Wishlist</h3>
+                            <p>Products you have saved for later.</p>
+                        </div>
+                    </div>
+
+                    <div id="wishlist-list" class="product-grid">
+                        <p class="text-muted">Loading wishlist...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- addresses section -->
+            <section id="addresses-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>My Addresses</h3>
+                            <p>Manage your delivery addresses.</p>
+                        </div>
+
+                        <button class="btn btn-primary" id="add-address-btn">
+                            <i class="bi bi-plus-lg"></i>
+                            Add Address
+                        </button>
+                    </div>
+                    <div id="addresses-list">
+                        <p class="text-muted">Loading addresses...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- profile section -->
+            <section id="profile-section" class="customer-section d-none">
+                <div class="content-card">
+                    <div class="content-heading">
+                        <div>
+                            <h3>My Profile</h3>
+                            <p>View your registered account information.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-detail-row">
+                            <span>Username</span>
+                            <strong id="profile-username">-</strong>
+                        </div>
+
+                        <div class="profile-detail-row">
+                            <span>Email Address</span>
+                            <strong id="profile-email">-</strong>
+                        </div>
+
+                        <div class="profile-detail-row">
+                            <span>First Name</span>
+                            <strong id="profile-first-name">-</strong>
+                        </div>
+
+                        <div class="profile-detail-row">
+                            <span>Last Name</span>
+                            <strong id="profile-last-name">-</strong>
+                        </div>
+
+                        <div class="profile-detail-row">
+                            <span>Phone Number</span>
+                            <strong id="profile-phone">-</strong>
+                        </div>
+
+                        <div class="profile-detail-row">
+                            <span>Date of Birth</span>
+                            <strong id="profile-dob">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- address modal -->
+    <div class="modal fade" id="addressModal" tabindex="-1"
+        aria-labelledby="addressModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addressModalLabel">
+                        Add Delivery Address
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="address-form">
+                        <input type="hidden" id="address-id">
+                        <div class="mb-3">
+                            <label for="recipient-name" class="form-label">
+                                Recipient Name
+                            </label>
+
+                            <input type="text" id="recipient-name" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address-phone" class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input type="tel" id="address-phone" class="form-control" pattern="[0-9]{10}"
+                                maxlength="10" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address-line" class="form-label">
+                                Address
+                            </label>
+
+                            <textarea id="address-line" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="address-city" class="form-label">
+                                    City
+                                </label>
+
+                                <input type="text" id="address-city" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="address-state" class="form-label">
+                                    State
+                                </label>
+
+                                <input type="text" id="address-state" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address-pincode" class="form-label">
+                                Pincode
+                            </label>
+
+                            <input type="text" id="address-pincode"
+                                class="form-control"
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                required>
+                        </div>
+
+
+                        <div class="form-check mb-3">
+                            <input type="checkbox" id="default-address"
+                                class="form-check-input">
+
+                            <label for="default-address" class="form-check-label">
+                                Set as default address
+                            </label>
+                        </div>
+
+
+                        <div id="address-error" class="alert alert-danger d-none"></div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="save-address-btn">
+                            Save Address
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../scripts/common.js"></script>
+    <script src="../scripts/api/auth-api.js"></script>
+    <script src="../scripts/api/customer-api.js"></script>
+    <script src="../scripts/customer_dashboard.js"></script>
+
+</body>
+</html>
