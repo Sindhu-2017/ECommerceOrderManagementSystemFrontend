@@ -1,6 +1,6 @@
 class AdminApi {
     constructor() {
-        this.baseUrl = base_url;
+        this.baseUrl = BASE_URL;
     }
     async request(endpoint, method = "GET", data = null) {
         let options = {
@@ -14,7 +14,6 @@ class AdminApi {
             options.headers["Content-Type"] = "application/json";
             options.body = JSON.stringify(data);
         }
-
         let response = await fetch(this.baseUrl + endpoint, options);
         let result = await response.json().catch(() => ({}));
 
@@ -37,7 +36,6 @@ class AdminApi {
         let query = new URLSearchParams();
         if (search) query.append("search", search);
         if (categoryId) query.append("category_id", categoryId);
-
         return await this.request("/api/products/?" + query.toString());
     }
 
@@ -80,41 +78,31 @@ class AdminApi {
 
     async updateOrderStatus(id, status) {
         return await this.request(
-            "/orders/admin/" + id + "/status",
-            "PATCH",
-            { order_status: status }
+            "/orders/admin/" + id + "/status","PATCH",{ order_status: status }
         );
     }
-
     async logout(refreshToken) {
         return await this.request("/api/auth/logout", "POST", {
             refresh_token: refreshToken
         });
     }
     async getDeletedCategories() {
-        return await this.request(
-            "/api/categories/admin/deleted",
-            "GET"
-        );
+        return await this.request("/api/categories/admin/deleted","GET");
     }
-
     async restoreCategory(categoryId) {
         return await this.request(
-            "/api/categories/admin/restore/" + categoryId,
-            "PATCH"
+            "/api/categories/admin/restore/" + categoryId,"PATCH"
         );
     }
 
     async getDeletedProducts() {
         return await this.request(
-            "/api/products/admin/deleted",
-            "GET"
+            "/api/products/admin/deleted","GET"
         );
     }
     async restoreProduct(productId) {
         return await this.request(
-            "/api/products/admin/restore/" + productId,
-            "PATCH"
+            "/api/products/admin/restore/" + productId,"PATCH"
         );
     }
 }

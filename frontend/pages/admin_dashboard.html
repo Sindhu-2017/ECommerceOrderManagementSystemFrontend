@@ -17,28 +17,25 @@
 
 <body>
     <div class="admin-layout">
-
-        <!-- SIDEBAR -->
+        <!-- sidebar -->
         <aside class="admin-sidebar">
-
             <div class="admin-brand">
-                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-mark"></span>
                 <span class="brand-name">ShopFlow</span>
             </div>
-
             <p class="sidebar-heading">MENU</p>
-
             <button class="sidebar-link active" data-section="dashboard">
                 <span>▦</span> Dashboard
-            </button>
-
-            <button class="sidebar-link" data-section="products">
-                <span>▣</span> Products
             </button>
 
             <button class="sidebar-link" data-section="categories">
                 <span>▤</span> Categories
             </button>
+
+            <button class="sidebar-link" data-section="products">
+                <span>▣</span> Products
+            </button>
+            
 
             <button class="sidebar-link" data-section="customers">
                 <span>♙</span> Customers
@@ -70,26 +67,20 @@
                     ⇥ Logout
                 </button>
             </div>
-
         </aside>
 
 
-        <!-- MAIN CONTENT -->
+        <!-- main content -->
         <main class="admin-main">
-
             <header class="admin-header">
                 <div>
                     <p class="header-label">SHOPFLOW / ADMIN</p>
                     <h1 id="page-title">Dashboard</h1>
                 </div>
-
                 <div class="header-date" id="current-date"></div>
             </header>
 
-
-            <!-- DASHBOARD SECTION -->
             <section id="dashboard-section" class="admin-section">
-
                 <div class="welcome-section">
                     <div>
                         <h2>Welcome back, Admin!</h2>
@@ -98,7 +89,6 @@
                 </div>
 
                 <div class="summary-grid">
-
                     <div class="summary-card">
                         <p>Total Revenue</p>
                         <h2 id="total-revenue">₹0.00</h2>
@@ -122,7 +112,6 @@
                         <h2 id="pending-orders">0</h2>
                         <span>Waiting for payment</span>
                     </div>
-
                 </div>
 
                 <div class="content-card mt-4">
@@ -150,35 +139,27 @@
                         </table>
                     </div>
                 </div>
-
             </section>
 
 
-            <!-- PRODUCTS SECTION -->
+            <!-- products -->
             <section id="products-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Products</h3>
                             <p>Manage your store products</p>
                         </div>
-
                         <button class="btn btn-primary" id="add-product-btn">
                             + Add Product
                         </button>
                     </div>
 
                     <div class="toolbar">
-                        <input type="text" id="product-search"
-                            class="form-control"
-                            placeholder="Search products...">
-
+                        <input type="text" id="product-search" class="form-control" placeholder="Search products...">
                         <select id="product-category-filter" class="form-select">
                             <option value="">All Categories</option>
                         </select>
-
                         <button class="btn btn-outline-primary" id="product-search-btn">
                             Search
                         </button>
@@ -203,18 +184,14 @@
                 </div>
             </section>
 
-
-            <!-- CATEGORIES SECTION -->
+            <!-- categories -->
             <section id="categories-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Categories</h3>
                             <p>Organize your products into categories</p>
                         </div>
-
                         <button class="btn btn-primary" id="add-category-btn">
                             + Add Category
                         </button>
@@ -233,16 +210,13 @@
                             <tbody id="categories-table"></tbody>
                         </table>
                     </div>
-
                 </div>
             </section>
 
 
-            <!-- CUSTOMERS SECTION -->
+            <!-- customers -->
             <section id="customers-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Customers</h3>
@@ -265,16 +239,13 @@
                             <tbody id="customers-table"></tbody>
                         </table>
                     </div>
-
                 </div>
             </section>
 
 
-            <!-- ORDERS SECTION -->
+            <!-- orders -->
             <section id="orders-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Orders</h3>
@@ -283,10 +254,7 @@
                     </div>
 
                     <div class="toolbar">
-                        <input type="text" id="order-search"
-                            class="form-control"
-                            placeholder="Search order or customer...">
-
+                        <input type="text" id="order-search" class="form-control" placeholder="Search order or customer...">
                         <button class="btn btn-outline-primary" id="order-search-btn">
                             Search
                         </button>
@@ -307,14 +275,12 @@
                             <tbody id="orders-table"></tbody>
                         </table>
                     </div>
-
                 </div>
             </section>
-            <!-- DELETED CATEGORIES SECTION -->
+
+            <!-- deleted categories -->
             <section id="deleted-categories-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Deleted Categories</h3>
@@ -332,7 +298,6 @@
                                     <th>Action</th>
                                 </tr>
                             </thead>
-
                             <tbody id="deleted-categories-table">
                                 <tr>
                                     <td colspan="4" class="text-center">Loading...</td>
@@ -345,11 +310,9 @@
 
             </section>
 
-            <!-- DELETED PRODUCTS SECTION -->
+            <!-- deleted products -->
             <section id="deleted-products-section" class="admin-section d-none">
-
                 <div class="content-card">
-
                     <div class="content-heading">
                         <div>
                             <h3>Deleted Products</h3>
@@ -368,7 +331,6 @@
                                     <th>Action</th>
                                 </tr>
                             </thead>
-
                             <tbody id="deleted-products-table">
                                 <tr>
                                     <td colspan="5" class="text-center">
@@ -378,20 +340,15 @@
                             </tbody>
                         </table>
                     </div>
-
                 </div>
-
             </section>
-
         </main>
     </div>
 
-
-    <!-- ADD / EDIT MODAL -->
+    <!-- add/edit modal for product and categories-->
     <div class="modal fade" id="adminFormModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-
                 <div class="modal-header">
                     <h5 class="modal-title" id="modal-title">Add Item</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -400,27 +357,21 @@
                 <div class="modal-body">
                     <form id="admin-form">
                         <input type="hidden" id="record-id">
-
                         <div id="modal-fields"></div>
 
                         <p id="modal-error" class="text-danger small mt-2"></p>
-
                         <div class="d-flex justify-content-end gap-2 mt-4">
-                            <button type="button" class="btn btn-light"
-                                    data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 
-                            <button type="submit" class="btn btn-primary"
-                                    id="modal-save-btn">Save</button>
+                            <button type="submit" class="btn btn-primary" id="modal-save-btn">Save</button>
                         </div>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>
 
-
-    <!-- ORDER DETAILS MODAL -->
+    <!-- order details modal -->
     <div class="modal fade" id="orderDetailsModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -436,7 +387,7 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../scripts/common.js"></script>
     <script src="../scripts/api/admin-api.js"></script>
     <script src="../scripts/admin_dashboard.js"></script>

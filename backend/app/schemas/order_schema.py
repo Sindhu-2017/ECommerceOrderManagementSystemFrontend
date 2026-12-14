@@ -1,8 +1,8 @@
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-
 
 # Order item schemas
 class OrderItemCreate(BaseModel):
@@ -42,3 +42,6 @@ class OrderResponse(BaseModel):
     shipping_pincode: str
 
     items: list[OrderItemResponse]
+
+class OrderStatusUpdate(BaseModel):
+    order_status: Literal["shipped", "delivered"]

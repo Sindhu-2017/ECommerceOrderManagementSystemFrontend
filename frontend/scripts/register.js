@@ -1,6 +1,5 @@
 $(document).ready(function () {
     $("#register-form").submit(async function (event) {
-
         event.preventDefault();
 
         let first_name = $("#first_name").val().trim();
@@ -13,34 +12,28 @@ $(document).ready(function () {
 
         $("#form-error").addClass("d-none").text("");
         if (
-            first_name === "" ||
-            last_name === "" ||
-            username === "" ||
-            email === "" ||
-            phone === "" ||
-            dob === "" ||
-            password === ""
+            first_name === "" ||last_name === "" ||username === "" ||
+            email === "" ||phone === "" ||dob === "" ||password === ""
         ) {
-            $("#form-error")
-                .removeClass("d-none")
-                .text("Please fill in all the fields.");
+            await toast(
+                true,"warning","Please fill in all the fields.","top-end",false,2000,true
+            );
             return;
         }
 
         if (!/^[0-9]{10}$/.test(phone)) {
-            $("#form-error")
-                .removeClass("d-none")
-                .text("Enter a valid 10 digit phone number.");
+            await toast(
+                true,"warning","Enter a valid 10 digit phone number.","top-end",false,2000,true
+            );
             return;
         }
 
         if (password.length < 6 || password.length > 20) {
-            $("#form-error")
-                .removeClass("d-none")
-                .text("Password must be between 6 and 20 characters.");
+            await toast(
+                true,"warning","Password must be between 6 and 20 characters.","top-end",false,2000,true
+            );
             return;
         }
-
         let userData = {
             first_name: first_name,
             last_name: last_name,
@@ -50,31 +43,18 @@ $(document).ready(function () {
             date_of_birth: dob,
             password: password
         };
-
         $("#register-btn").prop("disabled", true).text("Creating account...");
 
         try {
-
             await authApi.register(userData);
-
-            alert("Registration successful! Please sign in.");
-
+            await sweetAlert("success","Registration successful!","Your account has been created. Please sign in.");
             window.location.href = "/frontend/pages/login.html";
-
         } catch (error) {
-
-            $("#form-error")
-                .removeClass("d-none")
-                .text(error.message);
-
+            await toast(
+                true,"error",error.message || "Registration failed.","top-end",false,3000,true
+            );
         } finally {
-
-            $("#register-btn")
-                .prop("disabled", false)
-                .text("Create account");
-
+            $("#register-btn").prop("disabled", false).text("Create account");
         }
-
     });
-
 });

@@ -8,7 +8,7 @@ from app.api.dependencies.auth import get_current_user, require_roles
 from app.api.dependencies.database import get_db
 from app.api.dependencies.service_dependencies import get_order_service
 from app.models.user import User
-from app.schemas.order_schema import OrderCreate, OrderResponse
+from app.schemas.order_schema import OrderCreate, OrderResponse,OrderStatusUpdate
 from app.services.order_service import OrderService
 
 logger = logging.getLogger(__name__)
@@ -122,6 +122,7 @@ async def get_customer_orders(
         )
 
 
+
 # get all cutomer's orders
 @router.get(
     "/admin/all",
@@ -142,8 +143,38 @@ async def get_all_orders(
     return await order_service.get_all_orders(db, search, skip, limit)
 
 
+# update order status
+@router.patch(
+    "/admin/{order_id}/status",
+    response_model=OrderResponse,
+    dependencies=[Depends(require_roles("admin"))],
+    summary="Update order status",
+)
+async def update_order_status(
+    order_id: int,
+    status_data: OrderStatusUpdate,
+    db: AsyncSession = Depends(get_db),
+    order_service: OrderService = Depends(get_order_service),
+):
+    try:
+        return await order_service.update_order_status(
+            db=db,order_id=order_id,new_status=status_data.order_status,
+        )
+    except ValueError as error:
+        message = str(error)
+        if message == "Order not found":
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=message
+            )
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=message
+        )
 
-
-
-
-    
+    except Exception:
+        logger.exception("Failed to update order status")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Unable to update order status"
+        )

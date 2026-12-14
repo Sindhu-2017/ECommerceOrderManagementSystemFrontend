@@ -164,6 +164,30 @@ class OrderService:
             logger.exception("Failed to retrieve all orders")
             raise
 
+
+    async def update_order_status(self, db: AsyncSession, order_id: int, new_status: str) -> Order:
+        order = await self.order_repository.get_order_by_id(db, order_id)
+        if order is None:
+            raise ValueError("Order not found")
+        allowed_transitions = {
+            "paid": "shipped",
+            "shipped": "delivered",
+        }
+        expected_status = allowed_transitions.get(order.order_status)
+        if expected_status is None:
+            raise ValueError(f"Order cannot be updated from '{order.order_status}' status")
+        if new_status != expected_status:
+            raise ValueError(f"Invalid status change. The next status must be '{expected_status}'")
+        try:
+            order.order_status = new_status
+            await db.commit()
+            await db.refresh(order)
+            return order
+        except Exception:
+            await db.rollback()
+            logger.exception("Failed to update order status. Order ID: %s", order_id)
+            raise
+
     async def get_order_by_date(
         self,db:AsyncSession,start_date:date,end_date:date,product_id:int,user_id:int
     )->list[Order]:
@@ -178,5 +202,3 @@ class OrderService:
         return await self.order_repository.get_orders_by_date(
             db,start_date,end_date,product_id,customer.customer_id
         )
-
-
