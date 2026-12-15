@@ -1,4 +1,5 @@
 from typing import Annotated
+from datetime import date
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,19 +14,21 @@ router = APIRouter(prefix="/api/reports", tags=["Reports"])
 
 ReportServiceDependency = Annotated[ReportService, Depends(get_report_service)]
 
-
 # retrieve sales summary report
 @router.get(
     "/sales-summary",
     response_model=SalesSummaryResponse,
     dependencies=[Depends(require_roles("admin"))],
     summary="Sales summary",
-    description="Retrieves the overall sales summary.",
+    description="Retrieves sales summary for the selected date range.",
 )
 async def get_sales_summary(
-    db: Annotated[AsyncSession, Depends(get_db)], service: ReportServiceDependency
+    db: Annotated[AsyncSession, Depends(get_db)],
+    service: ReportServiceDependency,
+    start_date: date | None = None,
+    end_date: date | None = None,
 ):
-    return await service.get_sales_summary(db)
+    return await service.get_sales_summary(db, start_date, end_date)
 
 
 # retrieve product sales report
@@ -34,9 +37,12 @@ async def get_sales_summary(
     response_model=list[ProductSalesResponse],
     dependencies=[Depends(require_roles("admin"))],
     summary="Product sales",
-    description="Retrieves sales information for individual products.",
+    description="Retrieves product sales for the selected date range.",
 )
 async def get_product_sales(
-    db: Annotated[AsyncSession, Depends(get_db)], service: ReportServiceDependency
+    db: Annotated[AsyncSession, Depends(get_db)],
+    service: ReportServiceDependency,
+    start_date: date | None = None,
+    end_date: date | None = None,
 ):
-    return await service.get_product_sales(db)
+    return await service.get_product_sales(db, start_date, end_date)

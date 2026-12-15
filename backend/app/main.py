@@ -5,6 +5,9 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
 import app.core.logging_config
 from app.api.routers.auth_router import router as auth_router
 from app.api.routers.category_router import router as category_router
@@ -59,6 +62,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+UPLOAD_DIRECTORY = Path(__file__).resolve().parents[1] / "uploads"
+UPLOAD_DIRECTORY.mkdir(parents=True, exist_ok=True)
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory=UPLOAD_DIRECTORY),
+    name="uploads"
+)
 
 @app.exception_handler(AppError)
 async def app_exception_handler(request: Request, exc: AppError) -> JSONResponse:

@@ -44,7 +44,7 @@ class ProductRepository(ProductRepositoryInterface):
         if max_price is not None:
             query = query.where(Product.price <= max_price)
 
-        query = query.offset(skip).limit(limit)
+        query = query.order_by(Product.product_id).offset(skip).limit(limit)
 
         result = await db.execute(query)
 

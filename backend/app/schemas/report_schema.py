@@ -8,6 +8,8 @@ class SalesSummaryResponse(BaseModel):
     paid_orders: int
     total_revenue: Decimal
     pending_orders: int
+    shipped_orders: int
+    delivered_orders: int
 
 
 class ProductSalesResponse(BaseModel):
