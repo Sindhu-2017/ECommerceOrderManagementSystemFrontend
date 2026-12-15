@@ -151,3 +151,26 @@ a {
     line-height: 1;
     letter-spacing: 0.02em;
 }
+
+.summary-card {
+    padding: 25px;
+    min-height: 150px;
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.summary-card p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.summary-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 28px rgba(20, 24, 63, 0.18);
+}

@@ -43,8 +43,6 @@ $(document).ready(function () {
                 </span>`;
     }
 
-
-    // pagination function
     function showPagination(tableId) {
         let data = currentPages[tableId];
         let totalPages = Math.ceil(data.items.length / pageSize);
@@ -121,18 +119,70 @@ $(document).ready(function () {
         if (section === "deleted-products") loadDeletedProducts();
     }
 
+    function getReportDates(duration) {
+        let today = new Date();
+        let startDate = null;
+        let endDate = today;
+        if (duration === "this_month") {
+            startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+
+        } else if (duration === "last_month") {
+            startDate = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+            endDate = new Date(today.getFullYear(), today.getMonth(), 0);
+
+        } else if (duration === "last_3_months") {
+            startDate = new Date(today.getFullYear(), today.getMonth() - 2, 1);
+
+        } else if (duration === "this_year") {
+            startDate = new Date(today.getFullYear(), 0, 1);
+        } else if (duration === "all_time") {
+            return {
+                startDate: "",
+                endDate: ""
+            };
+        }
+
+        function formatDate(date) {
+            let year = date.getFullYear();
+            let month = String(date.getMonth() + 1).padStart(2, "0");
+            let day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        return {
+            startDate: formatDate(startDate),
+            endDate: formatDate(endDate)
+        };
+    }
+
     // load dashboard
     async function loadDashboard() {
         $("#sales-table").html(
             `<tr><td colspan="3" class="text-center">Loading...</td></tr>`
         );
+
         try {
-            let summary = await adminApi.getSalesSummary();
-            let sales = await adminApi.getProductSales();
+            let duration = $("#report-duration-filter").val() || "this_month";
+            let dates = getReportDates(duration);
+
+            let summary = await adminApi.getSalesSummary(
+                dates.startDate,
+                dates.endDate
+            );
+
+            let sales = await adminApi.getProductSales(
+                dates.startDate,
+                dates.endDate
+            );
+
             $("#total-revenue").text(money(summary.total_revenue));
             $("#total-orders").text(summary.total_orders);
             $("#paid-orders").text(summary.paid_orders);
             $("#pending-orders").text(summary.pending_orders);
+            $("#shipped-orders").text(summary.shipped_orders || 0);
+            $("#delivered-orders").text(summary.delivered_orders || 0);
+
             if (!sales.length) {
                 $("#sales-table").html(
                     `<tr><td colspan="3" class="text-center">
@@ -141,7 +191,9 @@ $(document).ready(function () {
                 );
                 return;
             }
+
             let rows = "";
+
             sales.forEach(function(item) {
                 rows += `
                     <tr>
@@ -151,7 +203,9 @@ $(document).ready(function () {
                     </tr>
                 `;
             });
+
             $("#sales-table").html(rows);
+
         } catch (error) {
             $("#sales-table").html(
                 `<tr><td colspan="3" class="text-center text-danger">
@@ -160,6 +214,10 @@ $(document).ready(function () {
             );
         }
     }
+    $("#report-duration-filter").on("change", function() {
+        loadDashboard();
+    });
+
 
     // load products
     async function loadProducts() {
@@ -177,7 +235,7 @@ $(document).ready(function () {
                     if (!products.length) {
                         $("#products-table").html(`
                             <tr>
-                                <td colspan="6" class="text-center">
+                                <td colspan="7" class="text-center">
                                     No products found.
                                 </td>
                             </tr>
@@ -189,11 +247,25 @@ $(document).ready(function () {
                         let category = categories.find(
                             c => c.category_id === product.category_id
                         );
-
+                                                
+                        let imageUrl = product.image_path
+                            ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}`
+                            : "";
                         rows += `
                             <tr data-id="${product.product_id}">
                                 <td>${product.product_id}</td>
-                                <td>${product.product_name}</td>
+                                <td>
+                                    ${product.product_name}
+                                    ${product.stock_quantity <= 0
+                                        ? `<span class="badge bg-danger ms-2">Out of Stock</span>`
+                                        : ""}
+                                </td>
+                                <td>
+                                    ${imageUrl
+                                        ? `<img src="${imageUrl}" alt="${product.product_name}" class="admin-product-image">`
+                                        : `<span class="text-muted">No Image</span>`
+                                    }
+                                </td>
                                 <td>${category?.category_name || "-"}</td>
                                 <td>${money(product.price)}</td>
                                 <td>${product.stock_quantity}</td>
@@ -241,6 +313,9 @@ $(document).ready(function () {
                 </option>
             `;
         });
+        let imageUrl = product?.image_path
+            ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}`
+            : "";
         $("#modal-title").text(product ? "Edit Product" : "Add Product");
         $("#record-id").val(product ? product.product_id : "");
         $("#modal-fields").html(`
@@ -275,6 +350,23 @@ $(document).ready(function () {
                     ${product?.description || ""}
                 </textarea>
             </div>
+            <div class="mb-3">
+                <label class="form-label">Product Image</label>
+                <input type="file" id="form-image" class="form-control" accept="image/*">
+                <small class="text-muted">
+                    Select an image for this product.
+                </small>
+            </div>
+            ${imageUrl ? `
+            <div class="mb-3">
+                <label class="form-label">Current Image</label>
+                <img
+                    src="${imageUrl}"
+                    alt="Current product image"
+                    style="width: 150px; height: 120px; object-fit: contain; display: block; border: 1px solid #ddd; border-radius: 8px; padding: 5px;"
+                >
+            </div>
+        ` : ""}
         `);
         $("#form-category").val(product ? String(product.category_id) : "");
         $("#modal-error").text("");
@@ -742,7 +834,12 @@ $(document).ready(function () {
                     stock_quantity: Number($("#form-stock").val()),
                     description: description || null
                 };
-                await adminApi.saveProduct(id, payload);
+                let savedProduct = await adminApi.saveProduct(id, payload);
+                let productId = id || savedProduct.product_id;
+                let imageFile = $("#form-image")[0].files[0];
+                if (imageFile) {
+                    await adminApi.uploadProductImage(productId, imageFile);
+                }
                 await toast(true, "success", id ? "Product updated." : "Product added.", "top-end", false, 2000, true);
 
             } else if (currentSection === "categories") {

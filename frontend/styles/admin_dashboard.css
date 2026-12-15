@@ -5,7 +5,6 @@
     background: #f5f6fc;
 }
 
-/* sidebar */
 .admin-sidebar {
     width: 250px;
     background: #121645;
@@ -14,6 +13,12 @@
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position:fixed;
+    left:0;
+    top:0;
+    height:100vh;
+    overflow:hidden;
+    z-index:1000;
 }
 .admin-brand {
     display: flex;
@@ -101,11 +106,12 @@
     background: #2a2f8f;
 }
 
-/* main content */
 .admin-main {
     flex: 1;
     min-width: 0;
     padding: 30px 35px;
+    margin-left:250px;
+    width:calc(100%-250px);
 }
 .admin-header {
     display: flex;
@@ -149,7 +155,7 @@
 }
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
 }
 .summary-card,
@@ -160,18 +166,19 @@
     box-shadow: 0 5px 20px rgba(20, 24, 63, 0.04);
 }
 .summary-card {
-    padding: 22px;
+    padding: 14px 18px;
+    min-height: 110px;
 }
 .summary-card p {
     color: #777da5;
-    font-size: 15px;
+    font-size: 17px;
     margin-bottom: 12px;
 }
 .summary-card h2 {
     color: #1b2070;
     font-size: 29px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 .summary-card span {
     color: #9297b0;
@@ -212,8 +219,6 @@
     border-color: #e0e3ef;
     padding: 10px 12px;
 }
-
-/* table */
 .table {
     color: #25294e;
     font-size: 14px;
@@ -230,11 +235,20 @@
 
 .table tbody td {
     padding: 15px 14px;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .table tbody tr:last-child td {
     border-bottom: 0;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover > * {
+    background-color: #eef0ff !important;
+    color: #14183f;
 }
 
 .status-label {
@@ -268,6 +282,43 @@
 .admin-layout .btn {
     font-size: 15px;
 }
+.report-filter {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.report-filter label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #14183f;
+}
+
+.report-filter select {
+    width: 190px;
+    font-size: 15px;
+    border-color: #e0e3ef;
+}
+
+.report-filter select:focus {
+    border-color: #2a2f8f;
+    box-shadow: 0 0 0 0.2rem rgba(42, 47, 143, 0.12);
+}
+.admin-product-image {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+@media (max-width: 520px) {
+    .report-filter {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
 @media (max-width: 1100px) {
     .summary-grid {
         grid-template-columns: repeat(2, 1fr);

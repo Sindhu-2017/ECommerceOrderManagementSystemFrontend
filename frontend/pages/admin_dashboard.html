@@ -87,6 +87,19 @@
                         <p>Here is what's happening with your store today.</p>
                     </div>
                 </div>
+                <div class="report-filter">
+                    <label for="report-duration-filter">
+                        View Report:
+                    </label>
+
+                    <select id="report-duration-filter" class="form-select">
+                        <option value="this_month">This Month</option>
+                        <option value="last_month">Last Month</option>
+                        <option value="last_3_months">Last 3 Months</option>
+                        <option value="this_year">This Year</option>
+                        <option value="all_time">All Time</option>
+                    </select>
+                </div>
 
                 <div class="summary-grid">
                     <div class="summary-card">
@@ -111,6 +124,16 @@
                         <p>Pending Orders</p>
                         <h2 id="pending-orders">0</h2>
                         <span>Waiting for payment</span>
+                    </div>
+                    <div class="summary-card">
+                        <p>Shipped Orders</p>
+                        <h2 id="shipped-orders">0</h2>
+                        <span>Waiting to be delivered</span>
+                    </div>
+                    <div class="summary-card">
+                        <p>Delivered Orders</p>
+                        <h2 id="delivered-orders">0</h2>
+                        <span>Successfully delivered</span>
                     </div>
                 </div>
 
@@ -171,6 +194,7 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Product</th>
+                                    <th>Image</th>
                                     <th>Category</th>
                                     <th>Price</th>
                                     <th>Stock</th>

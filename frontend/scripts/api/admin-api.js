@@ -24,12 +24,36 @@ class AdminApi {
         return result;
     }
 
-    async getSalesSummary() {
-        return await this.request("/api/reports/sales-summary");
+    async getSalesSummary(startDate = "", endDate = "") {
+        let query = new URLSearchParams();
+
+        if (startDate) {
+            query.append("start_date", startDate);
+        }
+
+        if (endDate) {
+            query.append("end_date", endDate);
+        }
+
+        return await this.request(
+            "/api/reports/sales-summary?" + query.toString()
+        );
     }
 
-    async getProductSales() {
-        return await this.request("/api/reports/product-sales");
+    async getProductSales(startDate = "", endDate = "") {
+        let query = new URLSearchParams();
+
+        if (startDate) {
+            query.append("start_date", startDate);
+        }
+
+        if (endDate) {
+            query.append("end_date", endDate);
+        }
+
+        return await this.request(
+            "/api/reports/product-sales?" + query.toString()
+        );
     }
 
     async getProducts(search = "", categoryId = "") {
@@ -60,6 +84,30 @@ class AdminApi {
         return await this.request("/api/products/", "POST", data);
     }
 
+
+    async uploadProductImage(productId, image) {
+        let formData = new FormData();
+        formData.append("image", image);
+
+        let response = await fetch(
+            this.baseUrl + "/api/products/" + productId + "/image",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + localStorage.getItem("sf_access")
+                },
+                body: formData
+            }
+        );
+
+        let result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Image upload failed");
+        }
+
+        return result;
+    }
     async deleteProduct(id) {
         return await this.request("/api/products/" + id, "DELETE");
     }

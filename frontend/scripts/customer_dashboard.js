@@ -202,28 +202,45 @@ $(document).ready(function () {
             showError(error);
         }
     }
-
+    
     function productCard(product) {
+        let imageUrl = product.image_path ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}`: "";
+
         return `
-            <div class="product-card">
+            <div class="product-card ${product.stock_quantity <= 0 ? "out-of-stock" : ""}">
+                ${product.stock_quantity <= 0 ? `<span class="out-of-stock-badge">Out of Stock</span>` : ""}
+                ${imageUrl ? `<img src="${imageUrl}" alt="${product.product_name}" class="product-image" >` : `
+                    <div class="product-image-placeholder">
+                        No Image Available
+                    </div>
+                `}
+
                 <h4>${product.product_name}</h4>
                 <p>${product.description || "No description"}</p>
+
                 <div class="product-price">
                     ${formatPrice(product.price)}
                 </div>
+
                 <p>Stock: ${product.stock_quantity}</p>
+
                 <div class="product-actions">
-                    <button class="btn btn-primary add-cart-btn" data-id="${product.product_id}" ${product.stock_quantity <= 0 ? "disabled" : ""}>
+                    <button class="btn btn-primary add-cart-btn"
+                        data-id="${product.product_id}"
+                        ${product.stock_quantity <= 0 ? "disabled" : ""}>
                         Add to Cart
                     </button>
 
-                    <button class="btn btn-outline-danger wishlist-btn" data-id="${product.product_id}" title="Add to wishlist">
+                    <button class="btn btn-outline-danger wishlist-btn"
+                        data-id="${product.product_id}"
+                        title="Add to wishlist">
                         <i class="bi bi-heart"></i>
                     </button>
                 </div>
             </div>
         `;
     }
+
       
     function renderProducts() {
         let totalPages = Math.ceil(products.length / productsPerPage);
@@ -657,9 +674,13 @@ $(document).ready(function () {
                 }
                 if (paymentInfo.payment_id) {
                     paymentSection += `
-                        <button class="btn btn-sm btn-primary verify-payment-btn" data-id="${order.order_id}" data-payment="${paymentInfo.payment_id}">
-                            Verify Payment
-                        </button>
+                        <div class="d-flex justify-content-end mt-3">
+                            <button class="btn btn-sm btn-primary verify-payment-btn"
+                                data-id="${order.order_id}"
+                                data-payment="${paymentInfo.payment_id}">
+                                Verify Payment
+                            </button>
+                        </div>
                     `;
                 }
             }
