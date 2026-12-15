@@ -1,13 +1,14 @@
 .customer-layout {
     display: flex;
     min-height: 100vh;
-    background: #f5f6fc;
+    background: #fff7f5;
     font-size: 16px;
 }
 .customer-sidebar {
     width: 250px;
-    background: #121645;
-    color: #fff;
+    background: linear-gradient(180deg, #ffe4e6 0%, #ffedd5 60%, #fef3c7 100%);
+    color: #3b1020;
+    border-right: 1px solid #fecdd3;
     padding: 28px 18px;
     display: flex;
     flex-direction: column;
@@ -26,16 +27,16 @@
     margin-bottom: 45px;
 }
 .customer-brand .brand-name {
-    color: #fff;
+    color: #3b1020;
+
 }
 .sidebar-heading {
-    color: #9298c3;
+    color: #8a5a68; 
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     margin: 0 0 15px 10px;
 }
-
 .customer-sidebar .sidebar-link {
     width: 100%;
     display: flex;
@@ -43,7 +44,7 @@
     gap: 13px;
     border: 0;
     background: transparent;
-    color: #d7d9ed;
+    color: #6b3347;
     padding: 13px 14px;
     border-radius: 9px;
     text-align: left;
@@ -61,14 +62,14 @@
 
 .customer-sidebar .sidebar-link:hover,
 .customer-sidebar .sidebar-link.active {
-    background: #2a2f8f;
+    background: linear-gradient(135deg, #be185d 0%, #db2777 100%);
     color: #fff;
 }
 
 .menu-count {
     margin-left: auto;
-    background: #ffb300;
-    color: #121645;
+    background: #f59e0b; 
+    color: #3b1020;
     border-radius: 20px;
     min-width: 23px;
     padding: 2px 7px;
@@ -76,7 +77,6 @@
     font-size: 12px;
     font-weight: 700;
 }
-
 .sidebar-bottom {
     margin-top: auto;
 }
@@ -86,15 +86,15 @@
     align-items: center;
     gap: 12px;
     padding: 15px 5px;
-    border-top: 1px solid #343960;
+    border-top: 1px solid #e9bfc6;
     margin-top: 25px;
 }
 
 .profile-avatar {
     width: 40px;
     height: 40px;
-    background: #ffb300;
-    color: #121645;
+    background: linear-gradient(135deg, #be185d, #f9a8d4); 
+    color: #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -113,23 +113,23 @@
 }
 
 .customer-profile small {
-    color: #aeb2d2;
+    color: #8a5a68;
     font-size: 13px;
 }
-
 .logout-btn {
     width: 100%;
     background: transparent;
-    border: 1px solid #555b83;
+    border: 1px solid #dfa3b0;
     border-radius: 8px;
-    color: #fff;
+    color: #3b1020;
     padding: 11px;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
 }
 
 .logout-btn:hover {
-    background: #2a2f8f;
+    background: #be185d;
+    color: #fff;
 }
 
 .customer-main {
@@ -146,7 +146,7 @@
     margin-bottom: 30px;
 }
 .header-label {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -154,19 +154,19 @@
 }
 
 .customer-header h1 {
-    color: #14183f;
+    color: #3b1020;
     font-size: 34px;
     margin: 0;
 }
 
 .header-date {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 14px;
 }
-
 .welcome-section {
-    background: #1b2070;
-    color: #fff;
+    background: linear-gradient(120deg, #ffe4e6 0%, #ffedd5 55%, #fef3c7 100%);
+    color: #3b1020;
+    border: 1px solid #fecdd3;
     padding: 30px;
     border-radius: 14px;
     margin-bottom: 22px;
@@ -179,10 +179,11 @@
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 8px;
+    color: #3b1020;
 }
 
 .welcome-section p {
-    color: #d7d9ed;
+    color: #3b1020;
     font-size: 15px;
     margin: 0;
 }
@@ -190,14 +191,15 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
+    color: #6b4553;
 }
 
 .summary-card,
 .content-card {
     background: #fff;
-    border: 1px solid #e8eaf3;
+    border: 1px solid #f5dfe0;
     border-radius: 13px;
-    box-shadow: 0 5px 20px rgba(20, 24, 63, 0.04);
+    box-shadow: 0 5px 20px rgba(59, 16, 32, 0.04);
 }
 
 .summary-card {
@@ -205,20 +207,19 @@
 }
 
 .summary-card p {
-    color: #777da5;
-    font-size: 15px;
+    color: #8a5a68;
+    font-size: 18px;
     margin-bottom: 12px;
 }
-
 .summary-card h2 {
-    color: #1b2070;
+    color: #9d174d;
     font-size: 29px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
 .summary-card span {
-    color: #9297b0;
+    color: #b08a98;
     font-size: 14px;
 }
 
@@ -233,14 +234,14 @@
     margin-bottom: 22px;
 }
 .content-heading h3 {
-    color: #14183f;
+    color: #3b1020;
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 5px;
 }
 
 .content-heading p {
-    color: #858aa8;
+    color: #9a6c7a;
     font-size: 15px;
     margin: 0;
 }
@@ -255,15 +256,15 @@
 .toolbar .form-control,
 .toolbar .form-select {
     min-width: 0;
-    border-color: #e0e3ef;
+    border-color: #ecd0d3;
     padding: 10px 12px;
     font-size: 14px;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #2a2f8f;
-    box-shadow: 0 0 0 0.2rem rgba(42, 47, 143, 0.12);
+    border-color: #be185d;
+    box-shadow: 0 0 0 0.2rem rgba(190, 24, 93, 0.12);
 }
 
 .product-grid {
@@ -273,7 +274,7 @@
 }
 
 .product-card {
-    border: 1px solid #e8eaf3;
+    border: 1px solid #f5dfe0;
     border-radius: 12px;
     padding: 15px;
     background: #fff;
@@ -282,24 +283,24 @@
 
 .product-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(20, 24, 63, 0.08);
+    box-shadow: 0 7px 20px rgba(59, 16, 32, 0.08);
 }
 
 .product-card h4 {
-    color: #14183f;
+    color: #3b1020;
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 7px;
 }
 
 .product-card p {
-    color: #858aa8;
+    color: #9a6c7a;
     font-size: 14px;
     margin-bottom: 10px;
 }
 
 .product-price {
-    color: #1b2070;
+    color: #9d174d;
     font-size: 18px;
     font-weight: 700;
     margin-bottom: 13px;
@@ -314,15 +315,13 @@
     flex: 1;
     font-size: 13px;
 }
-
-
 .cart-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 18px;
     padding: 18px 0;
-    border-bottom: 1px solid #e8eaf3;
+    border-bottom: 1px solid #f5dfe0;
 }
 
 .cart-item-info {
@@ -330,14 +329,14 @@
 }
 
 .cart-item-info h4 {
-    color: #14183f;
+    color: #3b1020;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 5px;
 }
 
 .cart-item-info p {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 14px;
     margin: 0;
 }
@@ -346,11 +345,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #e8eaf3;
+    border-top: 1px solid #f5dfe0;
     padding-top: 18px;
     margin-top: 18px;
     font-size: 17px;
-    color: #14183f;
+    color: #3b1020;
 }
 
 .cart-checkout {
@@ -366,11 +365,11 @@
 
 .cart-checkout .form-select {
     padding: 11px;
-    border-color: #e0e3ef;
+    border-color: #ecd0d3;
 }
 
 .order-card {
-    border: 1px solid #e8eaf3;
+    border: 1px solid #f5dfe0;
     border-radius: 11px;
     padding: 20px;
     margin-bottom: 15px;
@@ -378,13 +377,13 @@
 }
 
 .order-card h4 {
-    color: #14183f;
+    color: #3b1020;
     font-size: 18px;
     font-weight: 700;
 }
 
 .order-card p {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 15px;
     margin-bottom: 7px;
 }
@@ -393,15 +392,15 @@
     display: inline-block;
     padding: 5px 12px;
     border-radius: 20px;
-    background: #fff4d6;
-    color: #8a5a00;
+    background: #fef3c7;
+    color: #92400e;
     font-size: 13px;
     font-weight: 700;
     text-transform:capitalize;
 }
 
 .address-card {
-    border: 1px solid #e8eaf3;
+    border: 1px solid #f5dfe0;
     border-radius: 11px;
     padding: 20px;
     margin-bottom: 15px;
@@ -410,20 +409,20 @@
 .address-card h4 {
     font-size: 16px;
     font-weight: 700;
-    color: #14183f;
+    color: #3b1020;
     margin-bottom: 8px;
 }
 
 .address-card p {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 14px;
     margin-bottom: 6px;
 }
 
 .default-label {
     display: inline-block;
-    background: #e9eaff;
-    color: #2a2f8f;
+    background: #ffd5db;
+    color: #be185d;
     border-radius: 20px;
     padding: 4px 10px;
     font-size: 13px;
@@ -440,23 +439,23 @@
     justify-content: space-between;
     gap: 20px;
     padding: 17px 5px;
-    border-bottom: 1px solid #e8eaf3;
+    border-bottom: 1px solid #f5dfe0;
 }
 
 .profile-detail-row span {
-    color: #777da5;
+    color: #8a5a68;
     font-size: 15px;
 }
 
 .profile-detail-row strong {
-    color: #14183f;
+    color: #3b1020;
     font-size: 15px;
     text-align: right;
 }
 
 
 .empty-message {
-    color: #858aa8;
+    color: #9a6c7a;
     text-align: center;
     padding: 35px 15px;
     font-size: 15px;
@@ -502,7 +501,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f1f2f6;
+    background-color: #faeff0;
     color: #777;
     border-radius: 10px;
     margin-bottom: 15px;

@@ -16,10 +16,7 @@ class ReportService:
         self.report_repository = report_repository
 
     async def get_sales_summary(
-        self,
-        db: AsyncSession,
-        start_date: date | None = None,
-        end_date: date | None = None,
+        self,db: AsyncSession,start_date: date | None = None,end_date: date | None = None,
     ) -> SalesSummaryResponse:
         try:
             return await self.report_repository.get_sales_summary(
@@ -33,10 +30,7 @@ class ReportService:
             ) from exc
 
     async def get_product_sales(
-        self,
-        db: AsyncSession,
-        start_date: date | None = None,
-        end_date: date | None = None,
+        self,db: AsyncSession,start_date: date | None = None,end_date: date | None = None,
     ) -> list[ProductSalesResponse]:
         try:
             return await self.report_repository.get_product_sales(

@@ -2,251 +2,201 @@ body {
     font-family: "DM Sans", Arial, sans-serif;
     background-color: #ffffff;
 }
-
-/* navigation */
 .navbar {
     padding: 15px 0;
 }
-
 .navbar-brand {
     text-decoration: none;
 }
-
 .nav-link {
-    color: #14183f;
+    color: #3b1020;
     font-weight: 600;
 }
-
 .nav-link:hover {
-    color: #2a2f8f;
+    color: #be185d;
 }
-
-/* main banner */
 .home-banner {
-    background: linear-gradient(120deg, #171c63, #303b91);
-    color: white;
+    background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 55%, #fef3c7 100%); 
+    color: #3b1020; 
     padding: 85px 0;
 }
-
 .banner-label,
 .section-label {
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #ffb300;
+    color: #be185d;
 }
-
 .banner-title {
-    color: #ffffff;
+    color: #3b1020; 
     font-size: 55px;
     font-weight: bold;
     line-height: 1.2;
     margin-top: 20px;
 }
-
 .banner-title span {
     display: block;
-    color: #ffb300;
+    color: #b45309;
 }
-
 .banner-text {
-    color: #e1e4ff;
+    color: #6b4553; 
     font-size: 17px;
     line-height: 1.8;
     max-width: 550px;
 }
-
 .banner-details {
     display: flex;
     gap: 35px;
     flex-wrap: wrap;
 }
-
 .banner-details h4 {
-    color: #ffb300;
+    color: #be185d;
     font-weight: bold;
     margin-bottom: 5px;
 }
-
 .banner-details p {
-    color: #e1e4ff;
+    color: #6b4553; 
     font-size: 13px;
 }
-
-/* shopping journey card */
 .banner-card {
     background-color: white;
-    color: #14183f;
+    color: #3b1020;
     padding: 30px;
     border-radius: 18px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid #fecdd3; 
+    box-shadow: 0 15px 40px rgba(190, 24, 93, 0.12);
 }
-
 .banner-card-label {
-    color: #777da2;
+    color: #8a5a68;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
     margin-bottom: 25px;
 }
-
 .shopping-step {
     display: flex;
     align-items: center;
     gap: 18px;
     padding: 15px 0;
-    border-bottom: 1px solid #eeeeF5;
+    border-bottom: 1px solid #f8e6e8;
 }
-
 .shopping-step:last-child {
     border-bottom: none;
 }
-
 .step-number {
     width: 42px;
     height: 42px;
-    background-color: #e8eafb;
-    color: #2a2f8f;
+    background-color: #ffe4e6;
+    color: #be185d;
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: bold;
 }
-
 .shopping-step h5 {
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 4px;
 }
-
 .shopping-step p {
     color: #777;
     font-size: 13px;
     margin-bottom: 0;
 }
-
-/* categories */
 .category-section {
-    background-color: #f8f9fc;
+    background-color: #fffaf9;
 }
-
 .section-title {
     font-size: 36px;
     font-weight: bold;
-    color: #14183f;
+    color: #3b1020;
     margin-top: 12px;
 }
-
 .category-card {
     background-color: white;
-    border: 1px solid #e2e5f4;
+    border: 1px solid #f3dadc;
     padding: 30px;
     border-radius: 15px;
     height: 100%;
     transition: 0.2s;
 }
-
 .category-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(42, 47, 143, 0.12);
+    box-shadow: 0 10px 25px rgba(190, 24, 93, 0.12);
 }
-
 .category-number {
-    color: #ffb300;
+    color: #fcd34d;
     font-size: 30px;
     font-weight: bold;
     margin-bottom: 20px;
 }
-
 .category-card h4 {
-    color: #14183f;
+    color: #3b1020;
     font-weight: bold;
 }
-
 .category-card p {
     color: #777;
     line-height: 1.7;
     margin: 15px 0;
 }
-
 .category-card a {
-    color: #2a2f8f;
+    color: #be185d;
     font-weight: bold;
     text-decoration: none;
 }
-
-/* about section */
-
 .about-section {
     background-color: white;
 }
-
 .about-feature {
-    background-color: #f8f9fc;
-    border-left: 4px solid #ffb300;
+    background-color: #fffaf9;
+    border-left: 4px solid #fcd34d;
     padding: 20px;
     margin-bottom: 15px;
     border-radius: 8px;
 }
-
 .about-feature h5 {
     font-weight: bold;
-    color: #14183f;
+    color: #3b1020;
 }
-
 .about-feature p {
     color: #777;
     margin-bottom: 0;
 }
-
-/* join section */
-
 .join-section {
-    background-color: #e8eafb;
+    background-color: #ffe4e6;
 }
-
 .join-section h2 {
     font-size: 34px;
-    color: #14183f;
+    color: #3b1020;
     font-weight: bold;
 }
-
 .join-section p {
     color: #555;
 }
-
-/* footer */
-
 .home-footer {
-    background-color: #171c63;
-    color: #dfe2ff;
+    background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 60%, #fef3c7 100%);
+    color: #6b4553;
     padding: 50px 0 20px;
 }
-
 .home-footer h5 {
-    color: white;
     font-weight: bold;
     margin-bottom: 18px;
 }
-
 .home-footer a {
+    color: #6b4553; 
     display: block;
-    color: #dfe2ff;
     text-decoration: none;
     margin-bottom: 12px;
 }
-
 .home-footer a:hover {
-    color: #ffb300;
+    color: #be185d;
 }
-
 .home-footer hr {
-    border-color: #777da2;
+    border-color: #e9bfc6;
     margin-top: 35px;
 }
 
-/* mobile */
 @media (max-width: 767px) {
     .home-banner {
         padding: 55px 0;
@@ -263,4 +213,25 @@ body {
     .join-section h2 {
         font-size: 27px;
     }
+}
+.category-number { 
+    color: #be185d; 
+}
+
+.home-footer h5, .home-footer .text-white { 
+    color: #3b1020 !important; 
+}
+
+.home-footer .brand-name { 
+    color: #3b1020 !important; 
+}
+.home-banner .btn-outline-light { 
+    color: #be185d; 
+    border: 2px solid #be185d; 
+    background: transparent; 
+}
+.home-banner .btn-outline-light:hover { 
+    background: #be185d; 
+    color: #fff; 
+    border-color: #be185d; 
 }

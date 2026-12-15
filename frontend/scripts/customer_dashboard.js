@@ -26,11 +26,9 @@ $(document).ready(function () {
         localStorage.setItem(cartKey, JSON.stringify(cart));
         updateCartCount();
     }
-
     function getPayments() {
         return JSON.parse(localStorage.getItem(paymentKey) || "{}");
     }
-
     function savePayment(orderId, payment) {
         let payments = getPayments();
         payments[orderId] = {
@@ -39,20 +37,16 @@ $(document).ready(function () {
         };
         localStorage.setItem(paymentKey,JSON.stringify(payments));
     }
-
     function formatPrice(price) {
         return "₹" + Number(price || 0).toFixed(2);
     }
-
     function showMessage(message, type = "success") {
         let icon = type === "danger" ? "error" : type;
         toast(true, icon, message, "top-end", false, 2000, true);
     }
-
     function showError(error) {
         showMessage(error.message || "Something went wrong.", "error");
     }
-
     function loadProfile() {
         let customer = user.customer || {};
         let fullName = ((customer.first_name || "") + " " +(customer.last_name || "")).trim();
@@ -98,7 +92,6 @@ $(document).ready(function () {
             loadProducts();
             loadCategories();
         }
-
         if (section === "cart") {
             loadCart();
             loadAddresses();
@@ -156,7 +149,6 @@ $(document).ready(function () {
             );
             return;
         }
-
         $("#featured-products").html(
             featured.map(function (product) {
                 return productCard(product);
@@ -221,9 +213,7 @@ $(document).ready(function () {
                 <div class="product-price">
                     ${formatPrice(product.price)}
                 </div>
-
                 <p>Stock: ${product.stock_quantity}</p>
-
                 <div class="product-actions">
                     <button class="btn btn-primary add-cart-btn"
                         data-id="${product.product_id}"
@@ -452,7 +442,7 @@ $(document).ready(function () {
                     }
                     <h4>${address.recipient_name}</h4>
                     <p>${address.phone}</p>
-                    <p>${address.address_lin}</p>
+                    <p>${address.address_line}</p>
                     <p>${address.city},${address.state} - ${address.pincode}</p>
                     <button class="btn btn-sm btn-outline-primary edit-address-btn" data-id="${address.shipping_id}">
                         Edit
@@ -474,12 +464,18 @@ $(document).ready(function () {
                 <option value="${address.shipping_id}"
                     ${address.is_default ? "selected" : ""}>
                     ${address.recipient_name} -
-                    ${address.city}
+                    ${address.address_line},
+                    ${address.city},
+                    ${address.state} -
+                    ${address.pincode}
+                    ${address.is_default ? "(Default)" : ""}
                 </option>
             `;
         });
+
         $("#checkout-address").html(html);
     }
+
 
     // open add address modal
     $("#add-address-btn").click(function () {
@@ -688,16 +684,9 @@ $(document).ready(function () {
             html += `
                 <div class="order-card">
                     <h4>Order #${order.order_id}</h4>
-                    <p>
-                        Date:${new Date(order.order_date).toLocaleDateString("en-IN")}
-                    </p>
-                    <p>
-                        Total:<strong>${formatPrice(order.total_amount)}</strong>
-                    </p>
-                    <p>
-                        Status:<span class="order-status">${order.order_status}</span>
-                    </p>
-
+                    <p>Date:${new Date(order.order_date).toLocaleDateString("en-IN")}</p>
+                    <p>Total:<strong>${formatPrice(order.total_amount)}</strong></p>
+                    <p>Status:<span class="order-status">${order.order_status}</span></p>
                     <div class="mt-3">
                         <strong>Ordered Items</strong>
                         ${itemsHTML || '<p>No item details available.</p>'}
@@ -837,7 +826,7 @@ $(document).ready(function () {
     $("#logout-btn").click(async function () {
         let result = await sweetAlert2(
             "question", "Logout", "Are you sure you want to logout?",
-            true, "#6c757d", "#2a2f8f", "Yes, Logout"
+            true, "#6c757d", "#9d174d", "Yes, Logout"
         );
         if (!result.isConfirmed) {
             return;

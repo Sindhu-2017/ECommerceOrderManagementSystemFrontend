@@ -77,7 +77,10 @@ async def test_get_all_shipping_customer_not_found(
 async def test_get_shipping_by_id(customer_client, mock_shipping_service):
     mock_shipping_service.get_shipping.return_value = SHIPPING_RESPONSE
     app.dependency_overrides[get_shipping_service] = lambda: mock_shipping_service
-    response = await customer_client.get("/api/shipping/1")
+    response = await customer_client.get(
+        "/api/shipping/shipping_id",
+        params={"shipping_id": 1}
+    )
     assert response.status_code == 200
 
 
@@ -87,7 +90,10 @@ async def test_get_shipping_not_found(customer_client, mock_shipping_service):
         "Shipping address not found"
     )
     app.dependency_overrides[get_shipping_service] = lambda: mock_shipping_service
-    response = await customer_client.get("/api/shipping/999")
+    response = await customer_client.get(
+        "/api/shipping/shipping_id",
+        params={"shipping_id": 999}
+    )
     assert response.status_code == 404
 
 

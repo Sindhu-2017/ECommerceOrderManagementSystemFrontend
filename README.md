@@ -1,5 +1,4 @@
 # E-Commerce Order Management System
-
 ## Project Overview
 The E-Commerce Order Management System is developed using Python, FastAPI and PostgreSQL. It allows customers to register, log in, browse available products, search and filter products, manage their wishlists and place orders. Admin can manage products and monitor customer orders.
 The system manages customer details, product information, wishlist items, orders, order items and shipping details through relational database tables.
@@ -22,7 +21,7 @@ SQLAlchemy ORM is used for database operations, and Alembic is used for database
 - Unit, integration and API testing using Pytest.
 - PostgreSQL stored procedure and trigger.
 
-## Project Folder Structure
+## Project Folder Structure(backend)
 
 ```text
 ECommerceOrderManagementSystem/
@@ -235,7 +234,7 @@ Install the following before running the application:
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/Sindhu-2017/ECommerceOrderManagementSystem.git
+git clone https://github.com/Sindhu-2017/ECommerceOrderManagementSystemFrontend.git
 cd ECommerceOrderManagementSystem
 ```
 
@@ -757,3 +756,103 @@ ruff check .
 ruff format . --check
 ```
 
+
+## Frontend
+The frontend of the E-Commerce Order Management System is developed using HTML, CSS, Bootstrap and JavaScript. It provides separate dashboards for administrators and customers.
+
+The frontend communicates with the FastAPI backend using the Fetch API to perform operations such as authentication, product management, order management and payment processing.
+
+### Technologies Used
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- jQuery
+- SweetAlert2
+- Fetch API
+
+### Frontend Features
+**Admin Dashboard**
+- Admin login and authentication.
+- Dashboard overview with summary cards.
+- Monthly and yearly sales summaries.
+- Product and category management.
+- Product image upload and display.
+- Customer order management.
+- Search and filter orders.
+- Order status monitoring.
+- Sales reports and product-wise sales details.
+
+**Customer Dashboard**
+- Customer registration and login.
+- Dashboard overview.
+- Browse and search products.
+- Filter products by category.
+- Product image display.
+- Add products to cart.
+- Update product quantities and remove cart items.
+- Wishlist management.
+- Add, edit and delete shipping addresses.
+- Set default delivery address.
+- Place orders.
+- Razorpay payment link integration.
+- View order details and payment status.
+- View customer profile information.
+
+### Frontend Folder Structure
+```text
+frontend/
+|
+|── index.html
+│
+├── pages/
+│   ├── login.html
+│   ├── register.html
+│   ├── admin_dashboard.html
+│   └── customer_dashboard.html
+│
+├── styles/
+│   ├── styles.css
+│   ├── admin_dashboard.css
+│   └── customer_dashboard.css
+|   └── login.css
+|   └── register.css
+|   └── styles.css
+|   └── index.css
+|   
+│
+└── scripts/
+    ├── api/
+    │   ├── auth-api.js
+    │   ├── admin-api.js
+    │   └── customer-api.js
+    │
+    ├── common.js
+    ├── admin_dashboard.js
+    └── customer_dashboard.js
+    └── login.js
+    └── register.js
+```
+
+### Frontend and Backend Communication
+- The frontend sends HTTP requests to the FastAPI backend using the Fetch API.
+- JavaScript handles API responses and updates the dashboard dynamically.
+- jQuery is used for DOM manipulation and event handling.
+- Bootstrap is used for responsive layouts, forms, buttons and modals.
+- SweetAlert2 is used for confirmation dialogs and alert messages.
+- JWT access tokens are stored in local storage and sent through the Authorization header for protected API requests.
+
+### Running the Frontend
+1. Start the FastAPI backend:
+Run from the directory containing the `app` package(backend folder):
+```powershell
+uvicorn app.main:app --reload
+```
+2. Open the frontend using VS Code Live Server or another local static web server.
+3. Open the login page:
+```text
+frontend/pages/login.html
+```
+
+4. Register a customer account or log in using an existing account.
+5. Based on the logged-in user's role, the corresponding dashboard is displayed.

@@ -1,4 +1,4 @@
-from datetime import date,timedelta
+from datetime import timedelta
 from sqlalchemy import String, cast, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload

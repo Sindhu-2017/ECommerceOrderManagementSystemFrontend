@@ -141,15 +141,12 @@ $(document).ready(function () {
                 endDate: ""
             };
         }
-
         function formatDate(date) {
             let year = date.getFullYear();
             let month = String(date.getMonth() + 1).padStart(2, "0");
             let day = String(date.getDate()).padStart(2, "0");
-
             return `${year}-${month}-${day}`;
         }
-
         return {
             startDate: formatDate(startDate),
             endDate: formatDate(endDate)
@@ -161,28 +158,23 @@ $(document).ready(function () {
         $("#sales-table").html(
             `<tr><td colspan="3" class="text-center">Loading...</td></tr>`
         );
-
         try {
             let duration = $("#report-duration-filter").val() || "this_month";
             let dates = getReportDates(duration);
-
             let summary = await adminApi.getSalesSummary(
                 dates.startDate,
                 dates.endDate
             );
-
             let sales = await adminApi.getProductSales(
                 dates.startDate,
                 dates.endDate
             );
-
             $("#total-revenue").text(money(summary.total_revenue));
             $("#total-orders").text(summary.total_orders);
             $("#paid-orders").text(summary.paid_orders);
             $("#pending-orders").text(summary.pending_orders);
             $("#shipped-orders").text(summary.shipped_orders || 0);
             $("#delivered-orders").text(summary.delivered_orders || 0);
-
             if (!sales.length) {
                 $("#sales-table").html(
                     `<tr><td colspan="3" class="text-center">
@@ -193,7 +185,6 @@ $(document).ready(function () {
             }
 
             let rows = "";
-
             sales.forEach(function(item) {
                 rows += `
                     <tr>
@@ -205,7 +196,6 @@ $(document).ready(function () {
             });
 
             $("#sales-table").html(rows);
-
         } catch (error) {
             $("#sales-table").html(
                 `<tr><td colspan="3" class="text-center text-danger">
@@ -226,8 +216,7 @@ $(document).ready(function () {
             let search = $("#product-search").val().trim();
             let categoryId = $("#product-category-filter").val();
             let products = await adminApi.getProducts(search, categoryId);
-            currentRecords = products;
-            
+            currentRecords = products;            
             currentPages["products-table"] = {
                 items: products,
                 page: 1,
@@ -248,9 +237,7 @@ $(document).ready(function () {
                             c => c.category_id === product.category_id
                         );
                                                 
-                        let imageUrl = product.image_path
-                            ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}`
-                            : "";
+                        let imageUrl = product.image_path ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}` : "";
                         rows += `
                             <tr data-id="${product.product_id}">
                                 <td>${product.product_id}</td>
@@ -313,9 +300,7 @@ $(document).ready(function () {
                 </option>
             `;
         });
-        let imageUrl = product?.image_path
-            ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}`
-            : "";
+        let imageUrl = product?.image_path ? `${BASE_URL}/${product.image_path.replace(/^\/+/, "")}` : "";
         $("#modal-title").text(product ? "Edit Product" : "Add Product");
         $("#record-id").val(product ? product.product_id : "");
         $("#modal-fields").html(`
@@ -339,8 +324,7 @@ $(document).ready(function () {
 
             <div class="mb-3">
                 <label class="form-label">Stock Quantity</label>
-                <input type="number" id="form-stock" class="form-control"
-                    min="0" step="1"
+                <input type="number" id="form-stock" class="form-control" min="0" step="1"
                     value="${product ? product.stock_quantity : ""}" required>
             </div>
 
@@ -360,9 +344,7 @@ $(document).ready(function () {
             ${imageUrl ? `
             <div class="mb-3">
                 <label class="form-label">Current Image</label>
-                <img
-                    src="${imageUrl}"
-                    alt="Current product image"
+                <img src="${imageUrl}"  alt="Current product image"
                     style="width: 150px; height: 120px; object-fit: contain; display: block; border: 1px solid #ddd; border-radius: 8px; padding: 5px;"
                 >
             </div>
@@ -463,7 +445,6 @@ $(document).ready(function () {
         }
     }
 
-
     // load deleted products
     async function loadDeletedProducts() {
         showLoading("deleted-products-table");
@@ -492,7 +473,7 @@ $(document).ready(function () {
                                 <td>${money(product.price)}</td>
                                 <td>${product.stock_quantity}</td>
                                 <td>
-                                    <button class="btn btn-sm btn-success restore-product">
+                                    <button class="btn btn-sm restore-btn restore-product">
                                         Restore
                                     </button>
                                 </td>
@@ -502,7 +483,6 @@ $(document).ready(function () {
                     $("#deleted-products-table").html(rows);
                 }
             };
-
             showPagination("deleted-products-table");
         } catch (error) {
             showError("deleted-products-table", error.message);
@@ -514,7 +494,7 @@ $(document).ready(function () {
         let result = await sweetAlert2(
             "warning", "Restore Product",
             "Are you sure you want to restore this product?",
-            true, "#6c757d", "#2a2f8f", "Yes, Restore"
+            true, "#6c757d", "#9d174d", "Yes, Restore"
         );
         if (!result.isConfirmed) {
             return;
@@ -712,7 +692,7 @@ $(document).ready(function () {
                                 <td>${category.category_name}</td>
                                 <td>${category.description || "-"}</td>
                                 <td>
-                                    <button class="btn btn-sm btn-success restore-category">
+                                    <button class="btn btn-sm restore-btn restore-category">
                                         Restore
                                     </button>
                                 </td>
@@ -733,7 +713,7 @@ $(document).ready(function () {
         let result = await sweetAlert2(
             "warning", "Restore Category",
             "Are you sure you want to restore this category?",
-            true, "#6c757d", "#2a2f8f", "Yes, Restore"
+            true, "#6c757d", "#9d174d", "Yes, Restore"
         );
         if (!result.isConfirmed) {
             return;
@@ -801,7 +781,7 @@ $(document).ready(function () {
         let result = await sweetAlert2(
             "question", "Update Order Status",
             "Update order status to " + nextStatus + "?",
-            true, "#6c757d", "#2a2f8f", "Yes, Update"
+            true, "#6c757d", "#9d174d", "Yes, Update"
         );
         if (!result.isConfirmed) {
             return;
@@ -859,7 +839,7 @@ $(document).ready(function () {
 
     $("#logout-btn").on("click", async function () {
         let result = await sweetAlert2(
-            "question", "Logout","Are you sure you want to logout?",true, "#6c757d", "#2a2f8f", "Yes, Logout"
+            "question", "Logout","Are you sure you want to logout?",true, "#6c757d", "#9d174d", "Yes, Logout"
         );
         if (!result.isConfirmed) {
             return;

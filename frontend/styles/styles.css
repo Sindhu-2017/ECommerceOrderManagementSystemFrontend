@@ -1,13 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap');
-
-
 body {
     font-family: "DM Sans", Arial, sans-serif;
-    background-color: #f5f6fc;
-    color: #14183f;
+    background-color: #fff7f5;
+    color: #3b1020;
     margin: 0;
 }
-
 h1, .h1 {
     font-family: "Anton", Impact, "Arial Narrow", sans-serif;
     font-weight: 400;
@@ -30,7 +27,7 @@ a {
     text-underline-offset: 3px;
 }
 :focus-visible {
-    outline: 3px solid #4f57c9;
+    outline: 3px solid #f9a8d4;
     outline-offset: 2px;
 }
 
@@ -44,38 +41,41 @@ a {
 }
 
 .btn-primary {
-    background-color: #2a2f8f;
-    border-color: #2a2f8f;
+    background-image: linear-gradient(135deg, #be185d 0%, #db2777 100%);
+    border: 0;
+    transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     color: #ffffff;
 }
 
 .btn-primary:hover,
-.btn-primary:active {
-    background-color: #121645;
-    border-color: #121645;
+.btn-primary:active,
+.btn-primary:focus {
+    background-image: linear-gradient(135deg, #9d174d 0%, #be185d 100%);
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.35);
 }
 
 .btn-outline-primary {
-    color: #2a2f8f;
-    border-color: #cdd1f5;
+    color: #be185d;
+    border-color: #fda4af;
 }
 
 .btn-outline-primary:hover,
-.btn-outline-primary:active {
-    background-color: #2a2f8f;
-    border-color: #2a2f8f;
+.btn-outline-primary:active 
+ {
+    background-image: linear-gradient(135deg, #be185d 0%, #db2777 100%); 
+    border-color: transparent;
     color: #ffffff;
 }
 
 .btn-outline-secondary {
-    color: #14183f;
-    border-color: #e2e5f4;
+    color: #3b1020;
+    border-color: #f3dadc;
 }
 
 .btn-outline-secondary:hover {
-    background-color: #f3f4fd;
-    border-color: #cdd1f5;
-    color: #14183f;
+    background-color: #ffe4e6;
+    border-color: #fda4af;
+    color: #3b1020;
 }
 
 .btn-outline-danger {
@@ -90,25 +90,25 @@ a {
 }
 
 .btn-warning {
-    background-color: #ffb300;
-    border-color: #ffb300;
-    color: #14183f;
+    background-image: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    border: 0;
+    color: #3b1020;
 }
 
 .btn-warning:hover {
-    background-color: #ffc233;
-    border-color: #ffc233;
-    color: #14183f;
+    background-image: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+    border-color: #fde68a;
+    color: #3b1020;
 }
 
 .btn-success {
-    background-color: #12805c;
-    border-color: #12805c;
+    background-color: #1f9d55;
+    border-color: #1f9d55;
 }
 
 .btn-success:hover {
-    background-color: #0e5f44;
-    border-color: #0e5f44;
+    background-color: #17783f;
+    border-color: #17783f;
 }
 
 
@@ -117,11 +117,11 @@ a {
 }
 
 .navbar:not([data-bs-theme="dark"]) .nav-link {
-    color: #14183f;
+    color: #3b1020;
 }
 
 .navbar:not([data-bs-theme="dark"]) .nav-link:hover {
-    color: #2a2f8f;
+    color: #be185d;
 }
 
 .brand-mark {
@@ -130,7 +130,7 @@ a {
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background-color: #2a2f8f;
+    background-image: linear-gradient(135deg, #be185d, #db2777); 
     overflow: hidden;
 }
 
@@ -141,7 +141,7 @@ a {
     top: 50%;
     width: 14px;
     height: 14px;
-    background-color: #ffb300;
+    background-color: #fcd34d;
     border-radius: 3px;
     transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -172,5 +172,5 @@ a {
 
 .summary-card:hover {
     transform: scale(1.04);
-    box-shadow: 0 12px 28px rgba(20, 24, 63, 0.18);
+    box-shadow: 0 12px 28px rgba(59, 16, 32, 0.18);
 }
