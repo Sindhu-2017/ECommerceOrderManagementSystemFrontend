@@ -66,9 +66,7 @@ UPLOAD_DIRECTORY = Path(__file__).resolve().parents[1] / "uploads"
 UPLOAD_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
 app.mount(
-    "/uploads",
-    StaticFiles(directory=UPLOAD_DIRECTORY),
-    name="uploads"
+    "/uploads",StaticFiles(directory=UPLOAD_DIRECTORY),name="uploads"
 )
 
 @app.exception_handler(AppError)
